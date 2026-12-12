@@ -202,7 +202,8 @@
       aspect-ratio: 4 / 5;
     }
 
-    .hero-photo img {
+    .hero-photo img,
+    .hero-photo svg {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -272,14 +273,17 @@
       box-shadow: var(--shadow);
     }
 
-    .gallery-card img {
+    .gallery-card img,
+    .gallery-card svg {
       width: 100%;
       height: 260px;
+      display: block;
       object-fit: cover;
       transition: transform 0.3s ease;
     }
 
-    .gallery-card:hover img {
+    .gallery-card:hover img,
+    .gallery-card:hover svg {
       transform: scale(1.03);
     }
 
@@ -542,12 +546,39 @@
         </div>
 
         <div class="hero-photo">
-          <!-- ОРИГИНАЛЬНОЕ ФОТО: положите своё фото с именем my-coffee.jpg рядом с index.html -->
-          <img
-            src="my-coffee.jpg"
-            alt="Чашка свежего капучино в кофейне Тёплое Зерно"
-            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80';"
-          >
+          <!-- Встроенная SVG-иллюстрация: работает на GitHub Pages без интернета.
+               Если хотите своё фото — положите файл my-coffee.jpg рядом с index.html
+               и замените этот <svg> на:
+               <img src="my-coffee.jpg" alt="Чашка капучино"> -->
+          <svg viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img"
+               aria-label="Чашка свежего капучино в кофейне Тёплое Зерно">
+            <defs>
+              <linearGradient id="heroBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f4ebe0"/>
+                <stop offset="1" stop-color="#ddc7ac"/>
+              </linearGradient>
+              <linearGradient id="cupGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset="1" stop-color="#e9ddd0"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="1000" fill="url(#heroBg)"/>
+            <rect y="720" width="800" height="280" fill="#c9a985"/>
+            <ellipse cx="400" cy="720" rx="430" ry="42" fill="#b8956f"/>
+            <ellipse cx="400" cy="700" rx="235" ry="62" fill="#f7f1ea"/>
+            <ellipse cx="400" cy="690" rx="205" ry="50" fill="#ffffff"/>
+            <path d="M550 470 q125 10 92 135 q-22 82 -112 72" fill="none" stroke="#e9ddd0" stroke-width="36" stroke-linecap="round"/>
+            <path d="M550 470 q125 10 92 135 q-22 82 -112 72" fill="none" stroke="#d9c8b6" stroke-width="4"/>
+            <path d="M250 430 h300 l-30 232 a120 42 0 0 1 -240 0 z" fill="url(#cupGrad)" stroke="#d9c8b6" stroke-width="4"/>
+            <ellipse cx="400" cy="440" rx="150" ry="42" fill="#5a3216"/>
+            <ellipse cx="400" cy="440" rx="150" ry="42" fill="none" stroke="#3f2310" stroke-width="3"/>
+            <path d="M400 462 c -32 -27 -58 -11 -58 16 c 0 23 32 42 58 63 c 26 -21 58 -40 58 -63 c 0 -27 -26 -43 -58 -16 z" fill="#e8d3b8" opacity="0.9"/>
+            <path d="M330 360 q -25 -45 5 -85 q 30 -40 5 -80" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.75"/>
+            <path d="M470 355 q 25 -45 -5 -85 q -30 -40 -5 -80" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.6"/>
+            <ellipse cx="180" cy="800" rx="26" ry="17" fill="#6b3f1d" transform="rotate(-20 180 800)"/>
+            <path d="M180 783 q 0 -0.1 0 0" stroke="#3f2310" stroke-width="2"/>
+            <ellipse cx="640" cy="820" rx="26" ry="17" fill="#6b3f1d" transform="rotate(18 640 820)"/>
+          </svg>
         </div>
       </div>
     </section>
@@ -613,7 +644,20 @@
 
         <div class="gallery-grid">
           <article class="gallery-card">
-            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=80" alt="Фирменный капучино и латте-арт">
+            <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Фирменный капучино и латте-арт">
+              <rect width="800" height="600" fill="#efe3d5"/>
+              <rect y="430" width="800" height="170" fill="#d8c0a4"/>
+              <ellipse cx="400" cy="430" rx="300" ry="42" fill="#c8ad8d"/>
+              <ellipse cx="400" cy="410" rx="150" ry="40" fill="#ffffff"/>
+              <path d="M520 285 q100 5 75 100 q-15 62 -85 57" fill="none" stroke="#ffffff" stroke-width="30" stroke-linecap="round"/>
+              <path d="M520 285 q100 5 75 100 q-15 62 -85 57" fill="none" stroke="#e3d5c4" stroke-width="4"/>
+              <path d="M280 250 h240 l-24 172 a100 32 0 0 1 -192 0 z" fill="#ffffff" stroke="#e3d5c4" stroke-width="4"/>
+              <ellipse cx="400" cy="258" rx="120" ry="34" fill="#6b3f1d"/>
+              <ellipse cx="400" cy="258" rx="120" ry="34" fill="none" stroke="#4a2a12" stroke-width="3"/>
+              <ellipse cx="400" cy="258" rx="62" ry="18" fill="#e8d3b8" opacity="0.85"/>
+              <path d="M340 200 q-20 -35 5 -70" fill="none" stroke="#ffffff" stroke-width="10" opacity="0.7"/>
+              <path d="M460 195 q20 -35 -5 -70" fill="none" stroke="#ffffff" stroke-width="10" opacity="0.55"/>
+            </svg>
             <div class="gallery-caption">
               <h3>Классический капучино — 230 ₽</h3>
               <p>Двойной эспрессо на бразильском зерне и бархатная молочная пена.</p>
@@ -621,7 +665,18 @@
           </article>
 
           <article class="gallery-card">
-            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" alt="Свежие круассаны и выпечка">
+            <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Свежие круассаны и выпечка">
+              <rect width="800" height="600" fill="#f3e6d3"/>
+              <rect y="440" width="800" height="160" fill="#e0c7a3"/>
+              <ellipse cx="400" cy="440" rx="300" ry="45" fill="#d3b489"/>
+              <ellipse cx="400" cy="472" rx="200" ry="16" fill="#b87830" opacity="0.25"/>
+              <path d="M170 420 C 220 200 580 200 630 420 C 560 480 240 480 170 420 Z" fill="#e0a95f" stroke="#b87830" stroke-width="5"/>
+              <g stroke="#b87830" stroke-width="5" fill="none">
+                <path d="M285 245 C 262 330 272 415 305 458"/>
+                <path d="M400 222 C 395 320 395 415 400 468"/>
+                <path d="M515 245 C 538 330 528 415 495 458"/>
+              </g>
+            </svg>
             <div class="gallery-caption">
               <h3>Миндальный круассан — 260 ₽</h3>
               <p>Хрустящее слоёное тесто на сливочном масле с нежным миндальным кремом.</p>
@@ -629,7 +684,18 @@
           </article>
 
           <article class="gallery-card">
-            <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=80" alt="Альтернативное заваривание воронка V60">
+            <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Альтернативное заваривание, воронка V60">
+              <rect width="800" height="600" fill="#eef0ea"/>
+              <rect y="450" width="800" height="150" fill="#dcd6c8"/>
+              <path d="M500 400 q80 12 60 92" fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round"/>
+              <path d="M300 380 h200 l-15 172 a85 27 0 0 1 -170 0 z" fill="#ffffff" stroke="#cfd4c9" stroke-width="4"/>
+              <path d="M315 462 h170 l-8 90 a78 24 0 0 1 -154 0 z" fill="#6b3f1d" opacity="0.85"/>
+              <path d="M270 200 h260 l-110 182 h-40 z" fill="none" stroke="#cfd4c9" stroke-width="4"/>
+              <path d="M278 208 h244" stroke="#b8622a" stroke-width="7" stroke-linecap="round"/>
+              <path d="M300 240 h200 l-80 132 h-40 z" fill="#e8dcc6" stroke="#d9cdb4" stroke-width="3"/>
+              <ellipse cx="400" cy="245" rx="92" ry="18" fill="#5a3216"/>
+              <circle cx="400" cy="418" r="7" fill="#6b3f1d"/>
+            </svg>
             <div class="gallery-caption">
               <h3>Фильтр-кофе и V60 — 210 ₽</h3>
               <p>Лёгкий чистый вкус с нотами ягод и цитрусов на эфиопской арабике.</p>
@@ -637,7 +703,21 @@
           </article>
 
           <article class="gallery-card">
-            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Интерьер кофейни Тёплое Зерно">
+            <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Интерьер кофейни Тёплое Зерно">
+              <rect width="800" height="600" fill="#f3ead9"/>
+              <rect y="430" width="800" height="170" fill="#c9a882"/>
+              <rect x="90" y="80" width="280" height="280" rx="12" fill="#bfe0ea" stroke="#ffffff" stroke-width="16"/>
+              <line x1="230" y1="80" x2="230" y2="360" stroke="#ffffff" stroke-width="12"/>
+              <line x1="90" y1="220" x2="370" y2="220" stroke="#ffffff" stroke-width="12"/>
+              <path d="M370 130 L640 430 L540 430 L330 160 Z" fill="#ffe9b8" opacity="0.45"/>
+              <rect x="430" y="360" width="300" height="22" rx="8" fill="#8b5a2b"/>
+              <rect x="460" y="382" width="14" height="90" fill="#7a4e24"/>
+              <rect x="690" y="382" width="14" height="90" fill="#7a4e24"/>
+              <path d="M540 318 h62 l-9 44 h-44 z" fill="#ffffff" stroke="#e3d5c4" stroke-width="3"/>
+              <rect x="640" y="430" width="62" height="72" rx="8" fill="#b8622a"/>
+              <path d="M671 430 q-42 -62 -10 -94 q32 32 10 94 z" fill="#5f9e5a"/>
+              <path d="M671 430 q42 -62 10 -94 q-32 32 -10 94 z" fill="#4f8a4b"/>
+            </svg>
             <div class="gallery-caption">
               <h3>Зал кофейни</h3>
               <p>Тёплый свет, живые растения и тихие столики у панорамных окон.</p>
